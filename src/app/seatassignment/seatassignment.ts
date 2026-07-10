@@ -18,7 +18,7 @@ export class Seatassignment {
 
 
   seatForm: FormGroup = new FormGroup({
-    email: new FormControl(null, [Validators.email], [ValidateEmail()]),
+    email: new FormControl(null, [Validators.email, Validators.required], [ValidateEmail()]),
     role: new FormControl("member"),
   })
 
@@ -33,6 +33,9 @@ export class Seatassignment {
       }
       if (this.seatForm.get("email")?.errors?.["email"]) {
         errMsg += "Email is not valid!\n"
+      }
+      if (this.seatForm.get("email")?.errors?.["required"]) {
+        errMsg += "Email is required.";
       }
 
       alert(errMsg);
@@ -55,7 +58,8 @@ export class Seatassignment {
   }
 
   deleteRow(index: number) {
-    this.seatsFormArray.removeAt(index);
+    if (confirm("Are you sure want to delete ?"))
+      this.seatsFormArray.removeAt(index);
   }
 
   onSubmit() {
