@@ -1,0 +1,10 @@
+Build an Angular "Seat Assignment" billing form for CredX admin.
+Requirements:
+A dynamic list of seats. Each seat row has: email (required, valid email) and role (a select: admin | member). The admin can add and remove rows.
+The form must start with one empty row and can't be submitted with zero rows.
+Cross-field rule: at least one seat must have role = admin. If none do, the whole form is invalid and shows an error.
+Each email is validated against the server via BillingService.isEmailAvailable(email: string): Observable<boolean> (returns false if already taken). Don't hammer the server on every keystroke.
+Show a live seat count and a live monthly total derived from the rows: admins cost ₹800/seat, members ₹500/seat. The total must never be stored as state — it's derived.
+Disable "Save" while the form is invalid or any async validation is pending.
+Use OnPush. No memory leaks.
+Write the component (TS + template). BillingService is injectable.
